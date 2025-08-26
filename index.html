@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride Rate Analyzer</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>🚗 Ride Rate Analyzer</h1>
+            <p>Scan ride offers to see if they're worth taking</p>
+        </header>
+
+        <main>
+            <div class="mode-toggle">
+                <button id="normalModeBtn" class="mode-btn active">Setup Mode</button>
+                <button id="driverModeBtn" class="mode-btn">Driver Mode</button>
+            </div>
+
+            <div id="normalMode" class="mode-content">
+                <div class="scanner-section">
+                    <button id="captureBtn" class="capture-btn">
+                        📱 Capture Screen & Analyze
+                    </button>
+                    <div id="uploadSection" class="upload-section">
+                        <input type="file" id="imageUpload" accept="image/*" />
+                        <label for="imageUpload" class="upload-label">
+                            Or upload a screenshot
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="driverMode" class="mode-content hidden">
+                <div class="driver-interface">
+                    <div class="monitoring-status">
+                        <div class="status-indicator" id="monitoringIndicator">
+                            <span class="indicator-dot"></span>
+                            <span class="status-text">Ready to Monitor</span>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-controls">
+                        <button id="startMonitoringBtn" class="driver-btn primary">
+                            🎯 Start Monitoring
+                        </button>
+                        <button id="stopMonitoringBtn" class="driver-btn secondary hidden">
+                            ⏹️ Stop Monitoring
+                        </button>
+                        <button id="quickCaptureBtn" class="driver-btn emergency">
+                            📸 Quick Capture
+                        </button>
+                    </div>
+
+                    <div class="driver-settings">
+                        <label class="setting-item">
+                            <input type="checkbox" id="audioFeedback" checked>
+                            <span>Audio Announcements</span>
+                        </label>
+                        <label class="setting-item">
+                            <input type="checkbox" id="fullscreenResults" checked>
+                            <span>Fullscreen Results</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="analysisResult" class="analysis-result hidden">
+                <div class="result-card">
+                    <div id="resultStatus" class="result-status"></div>
+                    <div id="resultDetails" class="result-details"></div>
+                </div>
+            </div>
+
+            <div class="manual-input">
+                <h3>Manual Input (for testing)</h3>
+                <div class="input-group">
+                    <label>Distance (miles):</label>
+                    <input type="number" id="distance" step="0.1" placeholder="e.g., 5.2">
+                </div>
+                <div class="input-group">
+                    <label>Time (minutes):</label>
+                    <input type="number" id="time" placeholder="e.g., 15">
+                </div>
+                <div class="input-group">
+                    <label>Payment ($):</label>
+                    <input type="number" id="payment" step="0.01" placeholder="e.g., 12.50">
+                </div>
+                <button id="calculateBtn" class="calculate-btn">Calculate</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="popup" class="popup hidden">
+        <div class="popup-content">
+            <div id="popupStatus" class="popup-status"></div>
+            <div id="popupMessage" class="popup-message"></div>
+            <button id="closePopup" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="fullscreenResult" class="fullscreen-result hidden">
+        <div class="fullscreen-content">
+            <div id="fullscreenStatus" class="fullscreen-status"></div>
+            <div id="fullscreenMessage" class="fullscreen-message"></div>
+            <div class="fullscreen-details" id="fullscreenDetails"></div>
+            <button id="closeFullscreen" class="fullscreen-close">✕</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
